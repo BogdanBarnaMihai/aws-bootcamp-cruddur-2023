@@ -1,0 +1,41 @@
+{
+    "cluster": "CrdClusterFargateCluster",
+    "launchType": "FARGATE",
+    "desiredCount": 1,
+    "enableECSManagedTags": true,
+    "enableExecuteCommand": true,
+    "loadBalancers": [
+      {
+          "targetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:173482565935:targetgroup/CrdClu-Backe-AOWFHPRZWC85/acfbc8af098b39bb",
+          "containerName": "backend-flask",
+          "containerPort": 4567
+      }
+  ],
+    "networkConfiguration": {
+      "awsvpcConfiguration": {
+        "assignPublicIp": "ENABLED",
+        "securityGroups": [
+          "sg-0a58ab6d118fecd7b"
+        ],
+        "subnets": [
+          "subnet-089854a2b8c17aea2",
+          "subnet-017d6cba3d025a3a4",
+          "subnet-003044acbce296f29"
+        ]
+      }
+    },
+    "serviceConnectConfiguration": {
+        "enabled": true,
+        "namespace": "cruddur",
+        "services": [
+          {
+            "portName": "backend-flask",
+            "discoveryName": "backend-flask",
+            "clientAliases": [{"port": 4567}]
+          }
+        ]
+    },
+    "propagateTags": "SERVICE",
+    "serviceName": "backend-flask",
+    "taskDefinition": "backend-flask"
+  }
